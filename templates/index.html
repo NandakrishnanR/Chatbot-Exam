@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <h1>AI Chat</h1>
+                <p class="subtitle">Talk to an intelligent assistant</p>
+                
+                <div class="buttons-group">
+                    <button id="clearBtn" class="btn btn-secondary">Clear Chat</button>
+                    <button id="newChatBtn" class="btn btn-secondary">New Chat</button>
+                </div>
+                
+                <div class="info-section">
+                    <p class="info-text">This is a conversational AI. Ask it anything!</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <div id="chat" class="chat-box"></div>
+            
+            <form id="inputForm" class="input-area">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+                </div>
+                <div id="loadingIndicator" class="loading hidden">AI is thinking...</div>
+            </form>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
